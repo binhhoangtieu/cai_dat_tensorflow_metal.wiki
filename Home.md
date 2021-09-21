@@ -3,16 +3,24 @@ Chia sẻ với bạn nào cài tensorflow with GPU trên máy Macbook Pro M1
 Sau vài ngày loay hoay cài tensorflow trên Macbook có hỗ trợ GPU không được, chỉ chạy tensorflow without GPU, mình đã thử cách này, chia sẻ với ai quan tâm:
 Trước tiên cần cài Xcode, bộ công cụ đầy đủ cho lập trình trên nền MacOS, cái này bạn vào App Store để cài, bộ cài khá lớn >11 Gb nên mất khá nhiều thời gian. Hoặc có thể vào Terminal, chạy lệnh: xcode-select --install.
 Sau đó thực hiện các bước sau:
+
 B1: Cài conda trên môi trường Miniforge3 trước, download miniforge3 ở đây: https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-MacOSX-arm64.sh
+
 B2: Mở Terminal, vào thư mục vừa download, chạy lệnh:
 sh ./Miniforge3-MacOSX-arm64.sh
+
 B3: Kích hoạt môi trường miniforge, dùng lệnh
 source ./miniforge3/bin/activate
+
 B4: Download file tensorflow-apple-metal.yml của Jeffheaton vào thư mục hiện thời, link: https://raw.githubusercontent.com/jeffheaton/t81_558_deep_learning/master/tensorflow-apple-metal.yml
 Sau đó chạy lệnh trong Terminal:
+
 export GRPC_PYTHON_BUILD_SYSTEM_OPENSSL=1
 export GRPC_PYTHON_BUILD_SYSTEM_ZLIB=1
-conda env create -f tensorflow-apple-metal.yml -n tf_metal (tf_metal là tên môi trường ảo, bạn có thể đặt bất kỳ).
+conda env create -f tensorflow-apple-metal.yml -n tf_metal 
+
+#(tf_metal là tên môi trường ảo, bạn có thể đặt bất kỳ).
+
 Như vậy bạn đã hoàn thành cài đặt tensorflow-metal và các dependencies packages.
 Để kích hoạt môi trường ảo vừa tạo, chạy lệnh:
 conda activate tf_metal
