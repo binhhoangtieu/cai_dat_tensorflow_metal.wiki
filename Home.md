@@ -17,7 +17,9 @@ B4: Download file tensorflow-apple-metal.yml của Jeffheaton vào thư mục hi
 Sau đó chạy lệnh trong Terminal:
 
 _export GRPC_PYTHON_BUILD_SYSTEM_OPENSSL=1_
+
 _export GRPC_PYTHON_BUILD_SYSTEM_ZLIB=1_
+
 _conda env create -f tensorflow-apple-metal.yml -n tf_metal _
 
 #(tf_metal là tên môi trường ảo, bạn có thể đặt bất kỳ).
