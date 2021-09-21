@@ -17,41 +17,54 @@ B4: Download file tensorflow-apple-metal.yml của Jeffheaton vào thư mục hi
 Sau đó chạy lệnh trong Terminal:
 
 `export GRPC_PYTHON_BUILD_SYSTEM_OPENSSL=1`
+
 `export GRPC_PYTHON_BUILD_SYSTEM_ZLIB=1`
+
 `conda env create -f tensorflow-apple-metal.yml -n tf_metal`
 
 #(tf_metal là tên môi trường ảo, bạn có thể đặt bất kỳ).
 
 Như vậy bạn đã hoàn thành cài đặt tensorflow-metal và các dependencies packages.
 Để kích hoạt môi trường ảo vừa tạo, chạy lệnh:
-_conda activate tf_metal_
+`conda activate tf_metal`
 Lúc này môi trường ảo đã kích hoạt, ta có thể vào python và sử dụng Tensorflow with GPU.
 
 Để test xem GPU có hoạt động không, ta dùng đoạn code sau (nguồn: Github JeffHeaton):
 
-import sys
-import tensorflow.keras
-import pandas as pd
-import sklearn as sk
-import tensorflow as tf
+`import sys`
+`import tensorflow.keras`
+`import pandas as pd`
+`import sklearn as sk`
+`import tensorflow as tf`
 
-print(f"Tensor Flow Version: {tf.__version__}")
-print(f"Keras Version: {tensorflow.keras.__version__}")
-print()
-print(f"Python {sys.version}")
-print(f"Pandas {pd.__version__}")
-print(f"Scikit-Learn {sk.__version__}")
-gpu = len(tf.config.list_physical_devices('GPU'))>0
-print("GPU is", "available" if gpu else "NOT AVAILABLE")
+`print(f"Tensor Flow Version: {tf.__version__}")`
+
+`print(f"Keras Version: {tensorflow.keras.__version__}")`
+
+`print()`
+
+`print(f"Python {sys.version}")`
+
+`print(f"Pandas {pd.__version__}")`
+
+`print(f"Scikit-Learn {sk.__version__}")`
+
+`gpu = len(tf.config.list_physical_devices('GPU'))>0`
+
+`print("GPU is", "available" if gpu else "NOT AVAILABLE")`
 
 Nếu kết quả là:
 
 Tensor Flow Version: 2.5.0
+
 Keras Version: 2.5.0
-Python 3.9.7 | packaged by conda-forge | (default, Sep 14 2021, 01:14:24) 
-[Clang 11.1.0 ]
+
+Python 3.9.7 | packaged by conda-forge | (default, Sep 14 2021, 01:14:24) [Clang 11.1.0 ]
+
 Pandas 1.3.3
+
 Scikit-Learn 0.24.2
+
 GPU is available
 
 thì bạn đã thành công! Chúc may mắn
