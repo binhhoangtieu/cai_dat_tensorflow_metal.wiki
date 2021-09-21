@@ -8,19 +8,17 @@ Sau đó thực hiện các bước sau:
 B1: Cài conda trên môi trường Miniforge3 trước, download miniforge3 ở đây: https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-MacOSX-arm64.sh
 
 B2: Mở Terminal, vào thư mục vừa download, chạy lệnh:
-_sh ./Miniforge3-MacOSX-arm64.sh_
+`sh ./Miniforge3-MacOSX-arm64.sh`
 
 B3: Kích hoạt môi trường miniforge, dùng lệnh
-_source ./miniforge3/bin/activate_
+`source ./miniforge3/bin/activate`
 
 B4: Download file tensorflow-apple-metal.yml của Jeffheaton vào thư mục hiện thời, link: https://raw.githubusercontent.com/jeffheaton/t81_558_deep_learning/master/tensorflow-apple-metal.yml
 Sau đó chạy lệnh trong Terminal:
 
-_export GRPC_PYTHON_BUILD_SYSTEM_OPENSSL=1_
-
-_export GRPC_PYTHON_BUILD_SYSTEM_ZLIB=1_
-
-_conda env create -f tensorflow-apple-metal.yml -n tf_metal _
+`export GRPC_PYTHON_BUILD_SYSTEM_OPENSSL=1`
+`export GRPC_PYTHON_BUILD_SYSTEM_ZLIB=1`
+`conda env create -f tensorflow-apple-metal.yml -n tf_metal`
 
 #(tf_metal là tên môi trường ảo, bạn có thể đặt bất kỳ).
 
